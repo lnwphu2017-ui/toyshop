@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andy's Attic | Premium Toys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Font Setup */
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Fredoka One', cursive;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(-3%); }
+            50% { transform: translateY(0); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-subtle 3s infinite;
+        }
+
+        /* Custom UI Elements */
+        .wood-shelf {
+            background: #d4a373;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.1) 100%), linear-gradient(to bottom, #d4a373 90%, #a87850 100%);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-bottom: 12px solid #8f5e38;
+        }
+
+        .glossy-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 4px 6px rgba(255,255,255,0.4), 0 4px 0 rgba(0,0,0,0.2);
+        }
+        .glossy-btn:active {
+            transform: translateY(4px);
+            box-shadow: inset 0 4px 6px rgba(255,255,255,0.4), 0 0 0 rgba(0,0,0,0.2);
+        }
+        .glossy-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+            border-radius: 9999px;
+        }
+
+        .plastic-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 
+                inset 0 0 20px rgba(255,255,255,0.8),
+                5px 5px 15px rgba(0,0,0,0.1);
+            border: 4px solid #f3f4f6;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .plastic-card:hover {
+            transform: scale(1.05) rotate(1deg);
+            z-index: 10;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Badge/Star Shape for Buttons */
+        .sheriff-badge-btn {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            background: #fbbf24;
+            color: #78350f;
+        }
+
+        /* Cloud Background Pattern */
+        .bg-clouds {
+            background-color: #87CEEB;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #ffffff 10%, transparent 10%), 
+                radial-gradient(circle at 60% 60%, #ffffff 15%, transparent 15%),
+                radial-gradient(circle at 40% 60%, #ffffff 12%, transparent 12%);
+            background-size: 200px 200px;
+            background-repeat: repeat;
+        }
+        /* More complex cloud implementation via CSS only if image fails */
+        .cloud-pattern {
+            background: #60a5fa;
+            position: relative;
+            overflow: hidden;
+        }
+        .cloud {
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0.8;
+        }
+
+        .text-outline {
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-blue-300 min-h-screen selection:bg-yellow-300 selection:text-red-600 overflow-x-hidden">
+
+    <!-- Cloud Background Wrapper -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+        <!-- Using a high quality pattern from Transparent Textures or similar logic -->
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/clouds.png')] opacity-50 animate-[float_20s_linear_infinite]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-lg border-b-4 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center group cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center mr-2 text-white font-bold text-xl shadow-inner group-hover:rotate-12 transition-transform">A</div>
+                    <span class="font-heading text-3xl text-blue-600 tracking-wide group-hover:text-blue-500 transition-colors">
+                        Andy's <span class="text-red-500">Attic</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="font-heading text-lg text-gray-600 hover:text-purple-600 transition-colors py-2">Toys</a>
+                    <a href="#" class="font-heading text-lg text-gray-600 hover:text-green-600 transition-colors py-2">Games</a>
+                    <a href="#" class="font-heading text-lg text-gray-600 hover:text-blue-600 transition-colors py-2">Plushies</a>
+                    <a href="#" class="font-heading text-lg text-gray-600 hover:text-red-600 transition-colors py-2">Sale</a>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-full hover:bg-gray-100 text-gray-600 transition-colors">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </button>
+                    <button class="relative p-2 rounded-full hover:bg-yellow-100 text-blue-600 transition-colors group">
+                        <i data-lucide="shopping-cart" class="w-7 h-7 group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full shadow-md hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative z-10 pt-16 pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            
+            <!-- Hero Text -->
+            <div class="w-full md:w-1/2 text-center md:text-left mb-12 md:mb-0 relative z-20">
+                <span class="inline-block py-1 px-3 rounded-full bg-yellow-300 text-yellow-800 font-bold text-sm mb-4 transform -rotate-2 shadow-sm">
+                    🚀 To Infinity and Beyond!
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6 drop-shadow-[0_4px_0_rgba(0,0,0,0.2)] text-outline" style="-webkit-text-stroke: 2px #3b82f6;">
+                    Playtime <br/>
+                    <span class="text-yellow-300" style="-webkit-text-stroke: 2px #d97706;">Just Got Real</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-900 font-semibold mb-8 max-w-lg mx-auto md:mx-0 bg-white/60 p-4 rounded-xl backdrop-blur-sm">
+                    Discover high-quality toys that spark imagination and bring adventures to life.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button class="glossy-btn bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-8 rounded-full text-xl shadow-lg transform hover:-translate-y-1">
+                        Shop Collection
+                    </button>
+                    <button class="glossy-btn bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full text-xl shadow-lg transform hover:-translate-y-1 flex items-center justify-center">
+                        <i data-lucide="play-circle" class="w-6 h-6 mr-2"></i> Watch Video
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="w-full md:w-1/2 relative z-10">
+                <!-- Decorative Circles -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                <div class="absolute -bottom-8 left-0 w-64 h-64 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                
+                <!-- Main Hero Image (Placeholder for Generated Image) -->
+                <div class="relative animate-float">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Group of Toys" class="relative z-10 w-full drop-shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 object-contain h-[500px]">
+                    <!-- Badge -->
+                    <div class="absolute top-10 right-10 z-20 bg-blue-600 text-white w-24 h-24 rounded-full flex items-center justify-center font-heading text-xl font-bold border-4 border-white shadow-xl transform rotate-12">
+                        New<br>Arrivals
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="relative z-10 py-16 bg-white/80 backdrop-blur-sm transform -skew-y-2 my-12 shadow-inner border-t-8 border-green-400 border-b-8 border-purple-400">
+        <div class="transform skew-y-2 max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl text-center text-purple-600 font-bold mb-12 drop-shadow-sm">Explore the Toy Box</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Category 1 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-blue-100 rounded-3xl p-6 transition-all duration-300 group-hover:bg-blue-200 group-hover:shadow-xl border-b-8 border-blue-300">
+                        <div class="w-20 h-20 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                            <i data-lucide="rocket" class="w-10 h-10 text-blue-500"></i>
+                        </div>
+                        <h3 class="text-center text-xl font-bold text-blue-800">Space Toys</h3>
+                    </div>
+                </div>
+                <!-- Category 2 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-red-100 rounded-3xl p-6 transition-all duration-300 group-hover:bg-red-200 group-hover:shadow-xl border-b-8 border-red-300">
+                        <div class="w-20 h-20 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                            <i data-lucide="lasso" class="w-10 h-10 text-red-500"></i>
+                        </div>
+                        <h3 class="text-center text-xl font-bold text-red-800">Western</h3>
+                    </div>
+                </div>
+                <!-- Category 3 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-green-100 rounded-3xl p-6 transition-all duration-300 group-hover:bg-green-200 group-hover:shadow-xl border-b-8 border-green-300">
+                        <div class="w-20 h-20 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                            <i data-lucide="footprints" class="w-10 h-10 text-green-500"></i>
+                        </div>
+                        <h3 class="text-center text-xl font-bold text-green-800">Dinosaurs</h3>
+                    </div>
+                </div>
+                <!-- Category 4 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-purple-100 rounded-3xl p-6 transition-all duration-300 group-hover:bg-purple-200 group-hover:shadow-xl border-b-8 border-purple-300">
+                        <div class="w-20 h-20 bg-white rounded-full mx-auto mb-4 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                            <i data-lucide="puzzle" class="w-10 h-10 text-purple-500"></i>
+                        </div>
+                        <h3 class="text-center text-xl font-bold text-purple-800">Puzzles</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Shelf Section -->
+    <section class="relative z-10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-white drop-shadow-md text-outline" style="-webkit-text-stroke: 2px #78350f;">Fresh From The Shelf</h2>
+                <div class="w-32 h-2 bg-yellow-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Shelf 1 -->
+            <div class="wood-shelf rounded-xl p-8 mb-16 relative">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 relative z-10">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                             <!-- Using a specific robot toy image -->
+                            <img src="https://images.unsplash.com/photo-1560159752-d6105367b6de?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Galactic Ranger" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                            <div class="absolute top-2 left-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-lg">Best Seller</div>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Galactic Ranger</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$29.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all" aria-label="Add to cart">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <!-- Using a dinosaur toy image -->
+                            <img src="https://images.unsplash.com/photo-1518882570154-1a98075308a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Rex the Dino" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Rex the Dino</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star-half" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$24.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559715541-5daf8a0296d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sheriff Woody Style" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Sheriff Badge Set</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$15.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-yellow-500 hover:bg-yellow-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                             <img src="https://images.unsplash.com/photo-1535572290543-960a8046f5af?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mr. Potato" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                             <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">-20%</div>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Funny Face Maker</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4"></i>
+                                <i data-lucide="star" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-red-500 line-through text-sm mr-2">$19.99</span>
+                                <span class="text-2xl font-bold text-green-600">$15.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-purple-500 hover:bg-purple-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Shelf Shadow/Depth -->
+                <div class="absolute bottom-[-20px] left-4 right-4 h-6 bg-black opacity-20 blur-xl rounded-full"></div>
+            </div>
+
+            <!-- Shelf 2 -->
+             <div class="wood-shelf rounded-xl p-8 mb-12 relative">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 relative z-10">
+                    
+                    <!-- Product Card 5 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1599623560574-39d485900c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Building Blocks" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Color Blocks</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$12.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581557991964-125469da3b8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Toy Car" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Speedy Racer</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4"></i>
+                                <i data-lucide="star" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$8.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Product Card 7 -->
+                     <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555449372-525af124df82?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Bear" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Cuddle Bear</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star-half" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$18.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-pink-500 hover:bg-pink-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Product Card 8 -->
+                     <div class="plastic-card p-4 flex flex-col justify-between h-full group">
+                        <div class="relative bg-gray-50 rounded-xl p-4 mb-4 h-48 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Alien" class="h-40 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl text-gray-800 mb-1">Little Alien</h3>
+                            <div class="flex text-yellow-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-2xl font-bold text-green-600">$5.99</span>
+                                <button onclick="addToCart(1)" class="w-10 h-10 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-lg transform active:scale-90 transition-all">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-8">
+                 <button class="glossy-btn bg-white text-blue-600 border-4 border-blue-600 font-bold py-3 px-10 rounded-full text-xl hover:bg-blue-50 transition-colors">
+                     View All Toys
+                 </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Promo Section -->
+    <section class="relative py-20 bg-yellow-300 overflow-hidden">
+         <!-- Tilted Separator -->
+        <div class="absolute top-0 left-0 w-full h-12 bg-white transform -skew-y-1 origin-bottom-right"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+            <div class="w-full md:w-1/2 mb-10 md:mb-0">
+                <div class="bg-white p-8 rounded-[3rem] shadow-2xl transform rotate-2 border-8 border-red-500">
+                    <h3 class="text-3xl font-heading text-red-500 mb-4">Join the Club!</h3>
+                    <p class="text-lg text-gray-600 mb-6 font-semibold">Sign up for our newsletter and get a free sticker pack with your first order!</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email..." class="flex-1 p-4 rounded-l-full border-2 border-gray-200 focus:border-blue-500 focus:outline-none bg-gray-50">
+                        <button class="bg-blue-500 text-white font-bold px-8 rounded-r-full hover:bg-blue-600 transition-colors">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+                 <!-- Sticker graphics -->
+                 <div class="relative w-64 h-64">
+                     <div class="absolute top-0 left-0 w-32 h-32 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl transform -rotate-12 border-4 border-white shadow-lg animate-bounce-slow">
+                        FUN!
+                     </div>
+                     <div class="absolute bottom-0 right-0 w-40 h-40 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl transform rotate-12 border-4 border-white shadow-lg animate-bounce-slow" style="animation-delay: 0.5s;">
+                        PLAY!
+                     </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center mr-2 text-white font-bold text-lg">A</div>
+                        <span class="font-heading text-2xl">Andy's Attic</span>
+                    </div>
+                    <p class="text-blue-200 max-w-sm">
+                        Bringing joy to children and collectors alike with premium, safe, and imagination-sparking toys.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-300">Shop</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><a href="#" class="hover:text-white transition-colors">Action Figures</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dolls</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Vehicles</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Educational</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-300">Help</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-400 text-sm">© 2024 Andy's Attic Toy Store. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-blue-400 hover:text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-blue-400 hover:text-white"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-blue-400 hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500 flex items-center z-50 border-4 border-white">
+        <div class="bg-white rounded-full p-1 mr-3">
+            <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+        </div>
+        <div>
+            <span class="font-bold block text-sm">Added to Cart!</span>
+            <span class="text-xs text-green-100">You've got a friend in me.</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Cart Logic
+        let cartCount = 0;
+        const cartBadge = document.getElementById('cart-badge');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function addToCart(quantity) {
+            cartCount += quantity;
+            cartBadge.textContent = cartCount;
+            cartBadge.classList.remove('hidden');
+            cartBadge.classList.add('animate-bounce');
+            
+            // Remove bounce animation after it plays
+            setTimeout(() => {
+                cartBadge.classList.remove('animate-bounce');
+            }, 1000);
+
+            // Show Toast
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Clear existing timeout if multiple clicks
+            if (toastTimeout) clearTimeout(toastTimeout);
+            
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Simple scroll parallax effect for clouds (optional enhancement)
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const bg = document.querySelector('.bg-clouds');
+            if(bg) {
+                bg.style.backgroundPositionY = -(scrolled * 0.2) + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
